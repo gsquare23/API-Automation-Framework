@@ -3,6 +3,13 @@ pipeline {
     agent any
 
     stages {
+
+        stage('Install API Testing Tools') {
+            steps {
+                bat 'npm install -g newman newman-reporter-htmlextra'
+            }
+        }
+
         stage('Verify Environment') {
             steps {
                 bat 'node --version'
