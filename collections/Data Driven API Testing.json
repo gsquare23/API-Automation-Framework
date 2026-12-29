@@ -7,62 +7,130 @@
   },
   "item": [
     {
-      "name": "GET - Data Driven User Information",
-      "event": [
+      "name": "Smoke Tests",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status code is correct\", function () {",
-              "    pm.response.to.have.status(",
-              "        Number(pm.iterationData.get(\"expectedStatus\"))",
-              "    );",
-              "});",
-              "",
-              "const response = pm.response.json();",
-              "",
-              "pm.test(\"Name matches test data\", function () {",
-              "    pm.expect(response.args.name).to.eql(",
-              "        pm.iterationData.get(\"name\")",
-              "    );",
-              "});",
-              "",
-              "pm.test(\"City matches test data\", function () {",
-              "    pm.expect(response.args.city).to.eql(",
-              "        pm.iterationData.get(\"city\")",
-              "    );",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "https://postman-echo.com/get?name={{name}}&city={{city}}",
-          "protocol": "https",
-          "host": [
-            "postman-echo",
-            "com"
-          ],
-          "path": [
-            "get"
-          ],
-          "query": [
+          "name": "GET - Data Driven User Information",
+          "event": [
             {
-              "key": "name",
-              "value": "{{name}}"
-            },
-            {
-              "key": "city",
-              "value": "{{city}}"
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is correct\", function () {",
+                  "    pm.response.to.have.status(",
+                  "        Number(pm.iterationData.get(\"expectedStatus\"))",
+                  "    );",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Name matches test data\", function () {",
+                  "    pm.expect(response.args.name).to.eql(",
+                  "        pm.iterationData.get(\"name\")",
+                  "    );",
+                  "});",
+                  "",
+                  "pm.test(\"City matches test data\", function () {",
+                  "    pm.expect(response.args.city).to.eql(",
+                  "        pm.iterationData.get(\"city\")",
+                  "    );",
+                  "});"
+                ]
+              }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://postman-echo.com/get?name={{name}}&city={{city}}",
+              "protocol": "https",
+              "host": [
+                "postman-echo",
+                "com"
+              ],
+              "path": [
+                "get"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "{{name}}"
+                },
+                {
+                  "key": "city",
+                  "value": "{{city}}"
+                }
+              ]
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
+    },
+    {
+      "name": "Regression Tests",
+      "item": [
+        {
+          "name": "GET - Regression Data Validation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is correct\", function () {",
+                  "    pm.response.to.have.status(",
+                  "        Number(pm.iterationData.get(\"expectedStatus\"))",
+                  "    );",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Name matches test data\", function () {",
+                  "    pm.expect(response.args.name).to.eql(",
+                  "        pm.iterationData.get(\"name\")",
+                  "    );",
+                  "});",
+                  "",
+                  "pm.test(\"City matches test data\", function () {",
+                  "    pm.expect(response.args.city).to.eql(",
+                  "        pm.iterationData.get(\"city\")",
+                  "    );",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://postman-echo.com/get?name={{name}}&city={{city}}",
+              "protocol": "https",
+              "host": [
+                "postman-echo",
+                "com"
+              ],
+              "path": [
+                "get"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "{{name}}"
+                },
+                {
+                  "key": "city",
+                  "value": "{{city}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ]
 }

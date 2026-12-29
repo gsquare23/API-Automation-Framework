@@ -2,6 +2,11 @@
 pipeline {
     agent any
 
+    triggers {
+        pollSCM('H/5 * * * *')
+        cron('H 2 * * *')
+    }
+
     stages {
         stage('Verify Environment') {
             steps {
@@ -16,9 +21,18 @@ pipeline {
             }
         }
 
-        stage('Execute API Tests') {
+        stage('Smoke API Tests') {
             steps {
-                bat 'npm run test:api:report'
+                bat 'npm run test:api:smoke:report'
+            }
+        }
+
+        stage('Nightly Regression API Tests') {
+            when {
+                triggeredBy 'TimerTrigger'
+            }
+            steps {
+                bat 'npm run test:api:regression:report'
             }
         }
     }
@@ -27,8 +41,17 @@ pipeline {
         always {
             publishHTML(target: [
                 reportDir: 'reports',
-                reportFiles: 'api-test-report.html',
-                reportName: 'API Automation Test Report',
+                reportFiles: 'smoke-report.html',
+                reportName: 'Smoke API Test Report',
+                keepAll: true,
+                alwaysLinkToLastBuild: true,
+                allowMissing: true
+            ])
+
+            publishHTML(target: [
+                reportDir: 'reports',
+                reportFiles: 'regression-report.html',
+                reportName: 'Regression API Test Report',
                 keepAll: true,
                 alwaysLinkToLastBuild: true,
                 allowMissing: true

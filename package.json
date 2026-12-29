@@ -5,7 +5,16 @@
   "main": "index.js",
  "scripts": {
   "test:api": "newman run \"collections/Data Driven API Testing.json\" -d \"test-data/loginData.json\"",
-  "test:api:report": "newman run \"collections/Data Driven API Testing.json\" -d \"test-data/loginData.json\" -r cli,htmlextra --reporter-htmlextra-export \"reports/api-test-report.html\""
+
+  "test:api:report": "newman run \"collections/Data Driven API Testing.json\" -d \"test-data/loginData.json\" -r cli,htmlextra --reporter-htmlextra-export \"reports/api-test-report.html\"",
+
+  "test:api:smoke": "newman run \"collections/Data Driven API Testing.json\" --folder \"Smoke Tests\" -d \"test-data/loginData.json\"",
+
+  "test:api:smoke:report": "newman run \"collections/Data Driven API Testing.json\" --folder \"Smoke Tests\" -d \"test-data/loginData.json\" -r cli,htmlextra --reporter-htmlextra-export \"reports/smoke-report.html\"",
+
+  "test:api:regression": "newman run \"collections/Data Driven API Testing.json\" --folder \"Regression Tests\" -d \"test-data/loginData.json\"",
+
+  "test:api:regression:report": "newman run \"collections/Data Driven API Testing.json\" --folder \"Regression Tests\" -d \"test-data/loginData.json\" -r cli,htmlextra --reporter-htmlextra-export \"reports/regression-report.html\""
 },
   "repository": {
     "type": "git",
