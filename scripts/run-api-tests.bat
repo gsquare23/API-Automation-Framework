@@ -5,7 +5,7 @@ echo ======================================
 echo       API AUTOMATION EXECUTION
 echo ======================================
 
-newman run "collections\Data Driven API Testing.json" -d "test-data\loginData.json" -r cli,htmlextra --reporter-htmlextra-export "reports\api-test-report.html"
+call npx newman run "collections\Data Driven API Testing.json" -d "test-data\loginData.json" -r cli,htmlextra --reporter-htmlextra-export "reports\api-test-report.html"
 
 IF %ERRORLEVEL% NEQ 0 (
     echo API TEST EXECUTION FAILED
