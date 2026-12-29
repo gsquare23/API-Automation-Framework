@@ -1,0 +1,25 @@
+{
+  "name": "api-automation-framework",
+  "version": "1.0.0",
+  "description": "A data-driven API testing framework built using **Postman, Newman, and JavaScript**. Designed to demonstrate reusable API test execution, response validation, automated reporting, and CI/CD readiness.",
+  "main": "index.js",
+ "scripts": {
+  "test:api": "newman run \"collections/Data Driven API Testing.json\" -d \"test-data/loginData.json\"",
+  "test:api:report": "newman run \"collections/Data Driven API Testing.json\" -d \"test-data/loginData.json\" -r cli,htmlextra --reporter-htmlextra-export \"reports/api-test-report.html\""
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gsquare23/API-Automation-Framework.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/gsquare23/API-Automation-Framework/issues"
+  },
+  "homepage": "https://github.com/gsquare23/API-Automation-Framework#readme",
+  "devDependencies": {
+    "newman": "^6.2.3",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}
