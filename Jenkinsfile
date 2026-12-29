@@ -38,6 +38,16 @@ pipeline {
     }
 
     post {
+        success {
+            echo 'API AUTOMATION PIPELINE PASSED'
+            echo 'All configured API tests executed successfully.'
+        }
+
+        failure {
+            echo 'API AUTOMATION PIPELINE FAILED'
+            echo 'Please investigate the failed API tests.'
+        }
+
         always {
             publishHTML(target: [
                 reportDir: 'reports',
@@ -56,6 +66,8 @@ pipeline {
                 alwaysLinkToLastBuild: true,
                 allowMissing: true
             ])
+
+            echo 'API automation pipeline execution finished.'
         }
     }
 }
