@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Garvit",
+    "city": "Agra",
+    "expectedStatus": 200
+  },
+  {
+    "name": "Rahul",
+    "city": "Jaipur",
+    "expectedStatus": 200
+  },
+  {
+    "name": "Amit",
+    "city": "Delhi",
+    "expectedStatus": 200
+  },
+  {
+    "name": "Priya",
+    "city": "Mumbai",
+    "expectedStatus": 200
+  }
+]
